@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Point Formula/berimbau.rb at the latest published release of berimbau.
 
-Reads the release's checksums.txt and rewrites the version, the URLs and the sha256 of
-each archive. Changes nothing when the formula is already there.
+Reads the release's checksums.txt and rewrites the URL and the sha256 of each archive;
+brew takes the version from the URL. Changes nothing when the formula is already there.
 """
 import json
 import pathlib
@@ -21,9 +21,6 @@ def get(url):
 def point(formula, tag, checksums):
     """The formula's text for tag. Raises when an archive has no checksum."""
     sums = {name: sha for sha, name in (line.split() for line in checksums.splitlines())}
-    formula, n = re.subn(r'(?m)^  version ".*"$', f'  version "{tag.removeprefix("v")}"', formula)
-    if n != 1:
-        raise SystemExit(f"{n} version lines, want 1")
 
     def archive(m):
         return f'{m[1]}/{tag}/{m[2]}"{m[3]}"{sums[m[2]]}"'

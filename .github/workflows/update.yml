@@ -20,7 +20,7 @@ jobs:
       - run: |
           python3 update.py
           if git diff --quiet; then exit 0; fi
-          version=$(sed -n 's/^  version "\(.*\)"$/\1/p' Formula/berimbau.rb)
+          version=$(sed -n 's#.*/download/v\([^/]*\)/.*#\1#p' Formula/berimbau.rb | sort -u)
           if git ls-remote --exit-code origin "refs/heads/berimbau-$version" >/dev/null; then echo "already proposed"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
