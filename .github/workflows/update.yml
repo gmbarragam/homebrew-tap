@@ -27,5 +27,6 @@ jobs:
           git switch -c "berimbau-$version"
           git commit -am "berimbau $version"
           sh test.sh
+          gh auth setup-git # setup-homebrew drops the login that checkout left
           git push origin "berimbau-$version"
           gh pr create --title "berimbau $version" --body "The update workflow installed this version on macOS and its service took a card to done."
