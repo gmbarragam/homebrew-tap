@@ -27,10 +27,12 @@ git commit -q -m board
 berimbau update --yes
 brew services start "$formula"
 trap 'brew services stop "$formula"' EXIT
+plist=$(brew services info "$formula" --json | python3 -c 'import json, sys; print(json.load(sys.stdin)[0]["file"])')
+plutil -p "$plist"
+plutil -p "$plist" | grep -qF "$HOME/.local/bin:" || { echo "the service's PATH has no $HOME/.local/bin" >&2; exit 1; }
 berimbau add "a card for the service"
 for _ in $(seq 60); do
-  if berimbau status --done | grep -q "a card for the service"; then
-    plutil -p "$HOME/Library/LaunchAgents/homebrew.mxcl.berimbau.plist"
+  if berimbau status --json --done | grep -q '"status": "done"'; then
     berimbau status --done
     exit 0
   fi
