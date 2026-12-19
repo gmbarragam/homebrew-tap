@@ -4,7 +4,6 @@
 Reads the release's checksums.txt and rewrites the URL and the sha256 of each archive;
 brew takes the version from the URL. Changes nothing when the formula is already there.
 """
-import json
 import pathlib
 import re
 import urllib.request
@@ -14,8 +13,9 @@ FORMULA = pathlib.Path(__file__).parent / "Formula" / "berimbau.rb"
 
 
 def get(url):
+    """The final address after redirects, and the body."""
     with urllib.request.urlopen(url, timeout=30) as r:
-        return r.read().decode()
+        return r.url, r.read().decode()
 
 
 def point(formula, tag, checksums):
@@ -32,8 +32,9 @@ def point(formula, tag, checksums):
 
 
 if __name__ == "__main__":
-    tag = json.loads(get(f"https://api.github.com/repos/{REPO}/releases/latest"))["tag_name"]
+    # The page, not the API: the API limits anonymous calls, and CI machines share addresses.
+    tag = get(f"https://github.com/{REPO}/releases/latest")[0].rpartition("/tag/")[2]
     old = FORMULA.read_text()
-    new = point(old, tag, get(f"https://github.com/{REPO}/releases/download/{tag}/checksums.txt"))
+    new = point(old, tag, get(f"https://github.com/{REPO}/releases/download/{tag}/checksums.txt")[1])
     FORMULA.write_text(new)
     print(tag, "updated" if new != old else "already there")
