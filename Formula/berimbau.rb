@@ -1,7 +1,6 @@
 class Berimbau < Formula
   desc "Sets the rhythm of a board of cards worked by coding agents"
   homepage "https://github.com/gmbarragam/berimbau"
-  version "0.3.0"
   license "MIT"
 
   on_macos do
