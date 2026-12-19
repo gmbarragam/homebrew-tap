@@ -7,7 +7,8 @@ set -eu
 cd "$(dirname "$0")"
 export HOMEBREW_NO_AUTO_UPDATE=1 HOMEBREW_NO_INSTALL_CLEANUP=1
 formula=gmbarragam/tap/berimbau
-brew tap gmbarragam/tap "$PWD"
+# Homebrew/actions/setup-homebrew has tapped this checkout; test this formula and no other.
+cmp Formula/berimbau.rb "$(brew --repository gmbarragam/tap)/Formula/berimbau.rb"
 brew trust gmbarragam/tap 2>/dev/null || true # only newer Homebrews have it
 brew audit --strict "$formula"
 brew install "$formula"
