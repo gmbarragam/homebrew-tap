@@ -5,23 +5,23 @@ class Berimbau < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/gmbarragam/berimbau/releases/download/v0.3.0/berimbau_darwin_arm64.tar.gz"
-      sha256 "fbcdc4bdc614e42712d07ac795873bc2a9f37f8b0342aae9a431c61ed930d24a"
+      url "https://github.com/gmbarragam/berimbau/releases/download/v0.4.0/berimbau_darwin_arm64.tar.gz"
+      sha256 "7300fe566b835cd158d55c9f55996321f80930f2829ac3365da2e2dbe09b776f"
     end
     on_intel do
-      url "https://github.com/gmbarragam/berimbau/releases/download/v0.3.0/berimbau_darwin_amd64.tar.gz"
-      sha256 "b8dbdf64f1329567321869db44c4cb3531eca6fed24a4c45aeac04bac3a7b965"
+      url "https://github.com/gmbarragam/berimbau/releases/download/v0.4.0/berimbau_darwin_amd64.tar.gz"
+      sha256 "5039d701cff23255a63a55bf58db7a857174bc00c1de78db52534f0112bc4e4f"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/gmbarragam/berimbau/releases/download/v0.3.0/berimbau_linux_arm64.tar.gz"
-      sha256 "078d9ff93ba5f0054490e96a469beb015f1a045d386a244c1bdd5cee30895902"
+      url "https://github.com/gmbarragam/berimbau/releases/download/v0.4.0/berimbau_linux_arm64.tar.gz"
+      sha256 "0d9122f7c97ac52c9cda8530ef01d3d9038aa7e89e557a752debbf87423d79ac"
     end
     on_intel do
-      url "https://github.com/gmbarragam/berimbau/releases/download/v0.3.0/berimbau_linux_amd64.tar.gz"
-      sha256 "b322822f9513ddf5937e51d9688a09df6c6a9df6f076adbcd16f32b4231c1a5d"
+      url "https://github.com/gmbarragam/berimbau/releases/download/v0.4.0/berimbau_linux_amd64.tar.gz"
+      sha256 "b5a86f53dfbaa780fc969ccc3c91f6fc58a29b57ced8ac019c4f1ae3ccba342a"
     end
   end
 
